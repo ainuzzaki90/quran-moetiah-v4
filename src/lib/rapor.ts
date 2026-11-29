@@ -67,10 +67,27 @@ function generateCatatan(d: any, byJ: Record<string, any[]>, hariHadir: number, 
   return `Ananda ${nama} ${aktifKet} pada ${periodeLabel} dengan total ${total} setoran dan rata-rata nilai ${avg} (predikat: ${predMap[1]}). ${ummiKet}${jenisKet}Secara keseluruhan perkembangan Ananda ${predMap[0]}, dan diharapkan untuk ${predMap[2]}.`;
 }
 
+/** Daftar guru untuk kolom tanda tangan: satu kolom per guru (unik); label halaqah hanya bila ada 2+ guru. */
+function daftarGuruTtd(d: any): { label: string; nama: string }[] {
+  const rh: any[] = d.ringkasan_halaqah || [];
+  const uniq: { nama: string; halaqah: string[] }[] = [];
+  rh.forEach((h) => {
+    const nama = String(h.guru_nama || '').trim();
+    if (!nama || nama === '-') return;
+    const hal = String(h.halaqah_nama || '').replace(/^Halaqah\s+/i, '').trim();
+    const ada = uniq.find((u) => u.nama.toLowerCase() === nama.toLowerCase());
+    if (ada) { if (hal) ada.halaqah.push(hal); } else uniq.push({ nama, halaqah: hal ? [hal] : [] });
+  });
+  if (uniq.length === 0) return [{ label: '', nama: String(d.penyimak_nama || '').trim() }];
+  if (uniq.length === 1) return [{ label: '', nama: uniq[0].nama }];
+  return uniq.map((u) => ({ label: u.halaqah.length ? `Halaqah ${u.halaqah.join(' & ')}` : '', nama: u.nama }));
+}
+
 export function buildRaporHtml(
   d: any,
-  meta: { periodeLabel: string; periodeRangLabel: string; tahunAjaranLabel: string }
+  meta: { periodeLabel: string; periodeRangLabel: string; tahunAjaranLabel: string; kepalaSekolah?: string }
 ): string {
+  const kepalaSekolah = (meta.kepalaSekolah || '').trim() || 'Farid Misbahul Fikri, S.Pd., M.Pd., Gr.';
   const now = new Date();
   const BN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
   const tglCetak = `Blora, ${now.getDate()} ${BN[now.getMonth()]} ${now.getFullYear()}`;
@@ -84,7 +101,7 @@ export function buildRaporHtml(
 
   const rh: any[] = d.ringkasan_halaqah || [];
   const halaqahBlock = rh.length > 1 ? `
-      <div class="rp-sec">Ringkasan per Halaqah</div>
+      <section class="rp-block"><div class="rp-sec">Ringkasan per Halaqah</div>
       <table class="rp-table">
         <thead><tr>
           <th style="text-align:left;">Halaqah</th><th style="text-align:left;">Guru Pengampu</th>
@@ -97,7 +114,7 @@ export function buildRaporHtml(
           <td>${h.total_setoran ? h.rata_nilai : '-'}</td>
           <td>${h.total_presensi ? h.hadir + '/' + h.total_presensi : '-'}</td>
         </tr>`).join('')}</tbody>
-      </table>
+      </table></section>
   ` : '';
 
   const ummiRows = byJ['Setoran Metode Ummi'];
@@ -115,7 +132,7 @@ export function buildRaporHtml(
     }).filter((x) => x !== null) as number[];
     const avgErr = errs.length ? Math.round((errs.reduce((a, b) => a + b, 0) / errs.length) * 10) / 10 : '—';
     ummiBlock = `
-      <div class="rp-sec">Penilaian Metode Ummi (Per Halaman)</div>
+      <section class="rp-block"><div class="rp-sec">Penilaian Metode Ummi (Per Halaman)</div>
       <div class="rp-ummi-box">
         <div class="rp-ummi-grid">
           <div class="item"><div class="v">Hal. ${halAwal} → ${halAkhir}</div><div class="l">Progres Halaman</div></div>
@@ -123,7 +140,7 @@ export function buildRaporHtml(
           <div class="item"><div class="v">${topP}</div><div class="l">Nilai Terbanyak</div></div>
           <div class="item"><div class="v">${avgErr}</div><div class="l">Rata-rata Kesalahan</div></div>
         </div>
-      </div>`;
+      </div></section>`;
   }
 
   const badgeCls: Record<string, string> = { 'Setoran Metode Ummi': 'b-ummi', 'Hafalan Baru': 'b-hafalan', 'Murojaah': 'b-murajaah', 'Tilawah': 'b-tilawah' };
@@ -155,6 +172,7 @@ export function buildRaporHtml(
     </div>`;
   }).join('');
 
+  const guruTtd = daftarGuruTtd(d);
   const catatanText = generateCatatan(d, byJ, hariHadir, meta.periodeLabel);
 
   return `
@@ -190,17 +208,17 @@ export function buildRaporHtml(
         </div>
       </div>
 
-      <div class="rp-sec">Ringkasan Setoran Semester</div>
+      <section class="rp-block"><div class="rp-sec">Ringkasan Setoran Semester</div>
       <div class="rp-cards">
         <div class="rp-card rp-c1"><div class="v">${d.total_setoran}</div><div class="l">Total Setoran</div></div>
         <div class="rp-card rp-c2"><div class="v">${d.rata_nilai}</div><div class="l">Rata-rata Nilai</div></div>
         <div class="rp-card rp-c3"><div class="v">${hariHadir}</div><div class="l">Hari Hadir Setoran</div></div>
         <div class="rp-card rp-c4"><div class="v">${predUmum(d.rata_nilai)}</div><div class="l">Predikat Umum</div></div>
-      </div>
+      </div></section>
 
       ${ummiBlock}
 
-      <div class="rp-sec">Ringkasan per Jenis Setoran</div>
+      <section class="rp-block"><div class="rp-sec">Ringkasan per Jenis Setoran</div>
       <table class="rp-table">
         <thead><tr>
           <th style="text-align:left;">Jenis Setoran</th>
@@ -208,35 +226,38 @@ export function buildRaporHtml(
           <th>Makharij</th><th>Tajwid</th><th>Kelancaran</th><th>Ketepatan</th>
         </tr></thead>
         <tbody>${tabelRows || '<tr><td colspan="8" style="text-align:center;">Tidak ada data.</td></tr>'}</tbody>
-      </table>
+      </table></section>
 
-      <div class="rp-sec" style="margin-top:10px;">Grafik Rata-rata Nilai per Jenis</div>
-      <div style="margin-bottom:13px;">${bars}</div>
+      <section class="rp-block"><div class="rp-sec">Grafik Rata-rata Nilai per Jenis</div>
+      <div class="rp-bars">${bars}</div></section>
 
       ${halaqahBlock}
 
-      <div class="rp-sec">Catatan Guru Pengampu</div>
-      <div class="rp-catatan" style="font-style:normal;">${escapeHtml(catatanText)}</div>
+      <section class="rp-block rp-end">
+        <div class="rp-sec">Catatan Guru Pengampu</div>
+        <div class="rp-catatan">${escapeHtml(catatanText)}</div>
 
-      <div class="rp-ttd">
-        <div class="rp-ttd-col left">
-          <span>Orang Tua/Wali</span>
-          <div class="rp-ttd-space"></div>
-          <span class="rp-ttd-dots">.................................</span>
+        <div class="rp-ttd">
+          <div class="rp-ttd-date">${tglCetak}</div>
+          <div class="rp-ttd-row">
+            <div class="rp-ttd-col rp-ttd-ortu">
+              <span class="rp-ttd-l1">Orang Tua/Wali</span><span class="rp-ttd-l2">&nbsp;</span>
+              <div class="rp-ttd-space"></div>
+              <span class="rp-ttd-dots">..................................</span>
+            </div>
+            <div class="rp-ttd-col rp-ttd-kepsek">
+              <span class="rp-ttd-l1">Mengetahui,</span><span class="rp-ttd-l2">Kepala Sekolah</span>
+              <div class="rp-ttd-space"></div>
+              <span class="rp-ttd-name">${escapeHtml(kepalaSekolah)}</span>
+            </div>
+            ${guruTtd.map((g) => `<div class="rp-ttd-col rp-ttd-guru">
+              <span class="rp-ttd-l1">Guru Pengampu</span><span class="rp-ttd-l2">${g.label ? escapeHtml(g.label) : '&nbsp;'}</span>
+              <div class="rp-ttd-space"></div>
+              <span class="rp-ttd-name">${g.nama ? escapeHtml(g.nama) : '..................................'}</span>
+            </div>`).join('')}
+          </div>
         </div>
-        <div class="rp-ttd-col mid">
-          <span>Mengetahui,</span>
-          <span>Kepala Sekolah</span>
-          <div class="rp-ttd-space"></div>
-          <span class="rp-ttd-name">Ramdhan Machmoed, S.S., M.Pd.</span>
-        </div>
-        <div class="rp-ttd-col right">
-          <span>${tglCetak}</span>
-          <span>Guru Pengampu,</span>
-          <div class="rp-ttd-space"></div>
-          <span class="rp-ttd-name">${escapeHtml(guruNama)}</span>
-        </div>
-      </div>
+      </section>
 
       <div class="rp-footer">Dicetak otomatis oleh Sistem Tahfiz SMP Islam Moetiah &mdash; Rapor merupakan rekap ringkas per periode.</div>
     </div>

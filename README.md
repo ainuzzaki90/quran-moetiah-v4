@@ -209,3 +209,10 @@ Kolom "Cari" di Mushaf Digital menerima: `2:255`, nama surah (`baqarah`, `kahfi`
 - Saat sesi habis, permintaan yang gagal (401) ditahan, muncul jendela "Sesi Anda sudah berakhir" (isi password), lalu permintaan diulang otomatis; isian form tidak hilang (`src/components/SessionGuard.tsx`, `src/lib/api-client.ts`). Tombol Keluar di jendela itu membawa ke halaman login dengan pesan ramah.
 - Login punya centang "Ingat saya selama 30 hari" (sesi 30 hari, juga diperpanjang saat aktif). Tanpa SQL baru.
 - Dashboard: filter Halaqah dan Periode disejajarkan (`.tf-dash-filters`), lebar sama dengan kolom kartu.
+
+### Rapor: layout & margin (28 Nov 2026)
+- Isi rapor berlebar 180mm (680px). Margin: atas 12mm, samping 15mm, bawah 14mm (+ruang footer). Cetak browser memakai `@page`; PDF memakai margin di `src/lib/pdf-export.ts`. Tidak ada lagi padding di `.tf-rapor-a4`.
+- Rapor dibagi menjadi bagian (`<section class="rp-block">`) yang tidak pernah terpotong di tengah. Bila lebih dari 1 halaman, halaman dipotong di batas antarbagian; "Catatan + Tanda Tangan" (`.rp-end`) selalu satu kesatuan. Footer per halaman (dengan "Halaman x dari y") digambar oleh jsPDF.
+- Tanda tangan: Orang Tua/Wali | Kepala Sekolah | satu kolom per guru pengampu (dari Ringkasan per Halaqah; guru yang sama di 2 halaqah digabung jadi satu kolom).
+- Nama kepala sekolah disimpan di tabel `pengaturan` (kunci `kepala_sekolah`), diubah admin di menu Pengaturan Penilaian → "Rapor — Tanda Tangan". Tanpa SQL baru; bawaan: Farid Misbahul Fikri, S.Pd., M.Pd., Gr.
+- Tombol Print kini memasang rapor sebagai `.tf-rapor-print` (hanya itu yang dicetak) dan membersihkan setelah `afterprint`.

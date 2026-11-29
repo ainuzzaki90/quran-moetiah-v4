@@ -294,84 +294,82 @@
   }
 
   /* ==================== RAPOR CETAK (v3) ==================== */
-  .tf-rapor-a4 { background:#fff; font-family:'Liberation Sans',Arial,sans-serif; color:#111; }
+  /* Lebar isi rapor = 180mm (A4 210mm dikurangi margin kiri-kanan 15mm) = 680px.
+     Margin halaman TIDAK ditaruh di sini: cetak browser memakai @page, PDF memakai margin jsPDF. */
+  .tf-rapor-a4 { background:#fff; font-family:'Liberation Sans',Arial,sans-serif; color:#111; width:100%; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .tf-rapor-a4 .rp-block { break-inside:avoid; page-break-inside:avoid; }
+  .tf-rapor-a4 .rp-sec { break-after:avoid; page-break-after:avoid; }
 
-  .rp-kop { display:flex; align-items:center; gap:14px; padding-bottom:10px; border-bottom:4px solid #111; margin-bottom:4px; }
-  .rp-kop-logo { width:76px; height:76px; flex-shrink:0; border-radius:50%; border:1px solid #bbb; display:flex; align-items:center; justify-content:center; font-size:8px; color:#555; text-align:center; overflow:hidden; }
+  .rp-kop { display:flex; align-items:center; gap:14px; padding-bottom:7px; border-bottom:4px solid #111; margin-bottom:2px; }
+  .rp-kop-logo { width:64px; height:64px; flex-shrink:0; border-radius:50%; border:1px solid #bbb; display:flex; align-items:center; justify-content:center; font-size:8px; color:#555; text-align:center; overflow:hidden; }
   .rp-kop-logo img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
   .rp-kop-teks { flex:1; text-align:center; }
   .rp-kop-teks .t1 { font-size:12.5px; margin:0; color:#111; }
   .rp-kop-teks .t2 { font-size:17.5px; font-weight:bold; margin:2px 0; text-transform:uppercase; color:#111; }
-  .rp-kop-teks .t3 { font-size:10px; color:#111; margin:0; line-height:1.6; }
+  .rp-kop-teks .t3 { font-size:10px; color:#111; margin:0; line-height:1.45; }
 
-  .rp-judul { text-align:center; margin:14px 0 12px; }
+  .rp-judul { margin:9px 0 8px; text-align:center; }
   .rp-judul h1 { font-size:15px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; margin:0; color:#111; text-decoration:underline; }
   .rp-judul p { margin:3px 0 0; font-size:12px; font-weight:600; color:#111; }
 
-  .rp-info-box { border:1px solid #ccc; border-radius:8px; padding:10px 16px; margin-bottom:13px; background:#fafafa; }
+  .rp-info-box { border:1px solid #ccc; border-radius:8px; padding:7px 14px; margin-bottom:9px; background:#fafafa; }
   .rp-info-grid { display:flex; flex-wrap:wrap; font-size:12px; }
-  .rp-info-grid .row { display:flex; width:50%; margin-bottom:4px; padding-right:12px; }
+  .rp-info-grid .row { display:flex; width:50%; margin-bottom:2px; padding-right:12px; }
   .rp-info-grid .lbl { width:114px; color:#444; flex-shrink:0; }
   .rp-info-grid .col { width:10px; color:#444; }
-  .rp-info-grid .val { font-weight:700; color:#111; }
+  .rp-info-grid .val { font-weight:700; color:#111; min-width:0; }
 
-  .rp-sec { display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:800; color:#111; text-transform:uppercase; letter-spacing:.4px; margin:4px 0 7px; }
+  .rp-sec { display:flex; align-items:center; gap:8px; font-size:11.5px; font-weight:800; color:#111; text-transform:uppercase; letter-spacing:.4px; margin:2px 0 5px; }
   .rp-sec::before { content:''; width:4px; height:13px; background:#111; border-radius:2px; }
 
-  .rp-cards { display:flex; gap:9px; margin-bottom:13px; }
-  .rp-card { flex:1; border-radius:8px; padding:9px 6px; text-align:center; border:1px solid #ccc; }
+  .rp-cards { display:flex; gap:9px; margin-bottom:9px; }
+  .rp-card { flex:1; border-radius:8px; padding:6px; text-align:center; border:1px solid #ccc; }
   .rp-card .v { font-size:18px; font-weight:800; line-height:1.1; color:#111; }
   .rp-card .l { font-size:9px; color:#555; margin-top:3px; letter-spacing:.3px; text-transform:uppercase; }
   .rp-c1{background:#eaf6f0;} .rp-c2{background:#fff3e6;} .rp-c3{background:#eaf1fb;} .rp-c4{background:#f3ecfb;}
 
-  .rp-ummi-box { border:1px solid #ccc; background:#faf7ff; border-radius:8px; padding:10px 14px; margin-bottom:13px; }
-  .rp-ummi-grid { display:flex; gap:10px; margin-top:8px; }
+  .rp-ummi-box { border:1px solid #ccc; background:#faf7ff; border-radius:8px; padding:7px 12px; margin-bottom:9px; }
+  .rp-ummi-grid { display:flex; gap:10px; }
   .rp-ummi-grid .item { flex:1; text-align:center; }
   .rp-ummi-grid .item .v { font-size:15px; font-weight:800; color:#111; }
   .rp-ummi-grid .item .l { font-size:9px; color:#555; margin-top:2px; }
-  .rp-ummi-status { margin-top:8px; font-size:11px; background:#fff; border:1px dashed #bbb; border-radius:6px; padding:7px 10px; color:#333; }
 
-  table.rp-table { width:100%; border-collapse:collapse; margin-bottom:13px; font-size:11.5px; }
-  table.rp-table th { background:#333; color:#fff; text-align:left; padding:6px 8px; font-weight:700; font-size:10.5px; }
+  table.rp-table { width:100%; border-collapse:collapse; margin-bottom:9px; font-size:10.5px; }
+  table.rp-table th { background:#333; color:#fff; text-align:left; padding:5px 8px; font-weight:700; font-size:10.5px; }
   table.rp-table th:not(:first-child), table.rp-table td:not(:first-child) { text-align:center; }
-  table.rp-table td { padding:5px 8px; border-bottom:1px solid #ddd; color:#111; }
+  table.rp-table td { padding:3px 8px; border-bottom:1px solid #ddd; color:#111; }
   table.rp-table tr:nth-child(even) td { background:#f7f7f7; }
 
-  .rp-prog-row { display:flex; align-items:center; gap:8px; margin-bottom:5px; font-size:11px; }
-  .rp-prog-row .nm { width:100px; flex-shrink:0; color:#333; }
+  .rp-bars { margin-bottom:9px; }
+  .rp-prog-row { display:flex; align-items:center; gap:8px; margin-bottom:3px; font-size:11px; }
+  .rp-prog-row .nm { width:128px; flex-shrink:0; white-space:nowrap; color:#333; }
   .rp-prog-row .track { flex:1; height:8px; background:#e8e8e8; border-radius:6px; overflow:hidden; }
   .rp-prog-row .fill { height:100%; border-radius:6px; }
-  .rp-prog-row .num { width:32px; text-align:right; font-weight:700; color:#111; }
+  .rp-prog-row .num { width:34px; text-align:right; font-weight:700; color:#111; }
 
-  .rp-catatan { border:1px solid #ccc; border-radius:8px; padding:9px 13px; font-size:11px; font-style:italic; color:#333; margin-bottom:15px; min-height:40px; background:#fafafa; }
+  .rp-catatan { border:1px solid #ccc; border-radius:8px; padding:7px 12px; font-size:11px; color:#333; line-height:1.4; margin-bottom:5px; min-height:40px; background:#fafafa; }
 
-  .rp-ttd { display:flex; justify-content:space-between; align-items:flex-start; margin-top:26px; font-size:11.5px; color:#111; }
-  .rp-ttd-col { display:flex; flex-direction:column; }
-  .rp-ttd-col.left  { min-width:145px; }
-  .rp-ttd-col.mid   { text-align:center; flex:1; align-items:center; margin-top:50px; }
-  .rp-ttd-col.right { min-width:190px; text-align:center; }
-  .rp-ttd-space { height: 70px; }
-  .rp-ttd-name { font-weight:bold; text-decoration:underline; margin-top:3px; }
-  .rp-ttd-dots { margin-top:3px; }
+  /* Tanda tangan: Orang Tua/Wali | Kepala Sekolah | Guru (satu kolom per guru, otomatis 1-2+ kolom) */
+  .rp-ttd { margin-top:8px; font-size:11px; color:#111; }
+  .rp-ttd-date { text-align:right; margin-bottom:6px; }
+  .rp-ttd-row { display:flex; justify-content:space-between; align-items:stretch; gap:8px; }
+  .rp-ttd-col { flex:1.2; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .rp-ttd-col.rp-ttd-ortu { flex:.9; }
+  .rp-ttd-col.rp-ttd-kepsek { flex:1.5; }
+  .rp-ttd-l2 { font-weight:700; }
+  .rp-ttd-space { flex:1 1 auto; min-height:56px; }
+  .rp-ttd-name { font-weight:700; text-decoration:underline; line-height:1.3; overflow-wrap:anywhere; }
+  .rp-ttd-dots { display:block; }
 
-  .rp-footer { position:absolute; bottom:14px; left:40px; right:40px; font-size:8.5px; color:#888; text-align:center; border-top:1px solid #ddd; padding-top:5px; }
+  .rp-footer { margin-top:10px; font-size:8.5px; color:#888; text-align:center; border-top:1px solid #ddd; padding-top:4px; }
 
+  /* Cetak dari browser: tombol Print. Margin halaman diatur di sini, isi rapor tidak diberi padding lagi. */
+  .tf-rapor-print { display:none; }
   @media print {
-    @page { margin: 0; size: A4 portrait; }
-    body * { visibility:hidden; }
-    .tf-rapor-print, .tf-rapor-print * { visibility:visible; }
-    .tf-rapor-print { position:fixed; top:0; left:0; width:100%; height:100%; }
-    .tf-rapor-a4 { width:210mm; min-height:297mm; padding:10mm 18mm 14mm; margin:0 auto; box-sizing:border-box; }
-    .rp-table th, .rp-table td { font-size:10px; padding:2px 4px; }
-    .rp-kop { padding-bottom:7px; margin-bottom:2px; }
-    .rp-judul { margin:10px 0 9px; }
-    .rp-info-box { padding:8px 14px; margin-bottom:10px; }
-    .rp-cards { margin-bottom:10px; }
-    .rp-ummi-box { padding:8px 12px; margin-bottom:10px; }
-    .rp-sec { margin:3px 0 6px; }
-    .rp-catatan { margin-bottom:10px; }
-    .rp-ttd { margin-top:18px; }
-    .rp-ttd-space { height:58px; }
+    @page { size: A4 portrait; margin: 12mm 15mm 14mm; }
+    html, body { background:#fff !important; height:auto !important; overflow:visible !important; }
+    body > *:not(.tf-rapor-print) { display:none !important; }
+    .tf-rapor-print { display:block !important; }
   }
   /* ===== TOAST NOTIFIKASI (mis. "Data tersimpan") ===== */
   #tf-toast-container{position:fixed;bottom:20px;right:20px;z-index:99999;

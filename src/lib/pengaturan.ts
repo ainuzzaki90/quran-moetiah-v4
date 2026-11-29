@@ -1,7 +1,7 @@
 import { getSupabaseAdmin } from './supabase';
-import { Bobot, DEFAULT_BOBOT, DEFAULT_POIN_PER_HALAMAN, DEFAULT_HALAMAN_JILID, DEFAULT_SYARAT_UJIAN, SyaratUjian, LEVEL_JILID_UMMI } from './helpers';
+import { Bobot, DEFAULT_BOBOT, DEFAULT_POIN_PER_HALAMAN, DEFAULT_HALAMAN_JILID, DEFAULT_SYARAT_UJIAN, DEFAULT_KEPALA_SEKOLAH, SyaratUjian, LEVEL_JILID_UMMI } from './helpers';
 
-export async function getPengaturan(): Promise<{ bobot: Bobot; poin_per_halaman: number; halaman_per_jilid: Record<string, number>; syarat_ujian: SyaratUjian }> {
+export async function getPengaturan(): Promise<{ bobot: Bobot; poin_per_halaman: number; halaman_per_jilid: Record<string, number>; syarat_ujian: SyaratUjian; kepala_sekolah: string }> {
   const db = getSupabaseAdmin();
   const { data } = await db.from('pengaturan').select('kunci, nilai');
   const map: Record<string, any> = {};
@@ -27,5 +27,6 @@ export async function getPengaturan(): Promise<{ bobot: Bobot; poin_per_halaman:
     jumlah_setoran: Number(sy?.jumlah_setoran ?? DEFAULT_SYARAT_UJIAN.jumlah_setoran),
     nilai_halaman_akhir: Number(sy?.nilai_halaman_akhir ?? DEFAULT_SYARAT_UJIAN.nilai_halaman_akhir),
   };
-  return { bobot, poin_per_halaman: isNaN(poin) ? DEFAULT_POIN_PER_HALAMAN : poin, halaman_per_jilid, syarat_ujian };
+  const ks = typeof map['kepala_sekolah'] === 'string' ? String(map['kepala_sekolah']).trim() : '';
+  return { bobot, poin_per_halaman: isNaN(poin) ? DEFAULT_POIN_PER_HALAMAN : poin, halaman_per_jilid, syarat_ujian, kepala_sekolah: ks || DEFAULT_KEPALA_SEKOLAH };
 }

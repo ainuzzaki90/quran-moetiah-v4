@@ -178,6 +178,7 @@ export const ASPEK_LIST = [
 export type Bobot = { makharij: number; tajwid: number; kelancaran: number; ketepatan: number };
 export const DEFAULT_BOBOT: Bobot = { makharij: 15, tajwid: 25, kelancaran: 25, ketepatan: 35 };
 export const DEFAULT_POIN_PER_HALAMAN = 2;
+export const DEFAULT_KEPALA_SEKOLAH = 'Farid Misbahul Fikri, S.Pd., M.Pd., Gr.';
 export const JENIS_PAKAI_ASPEK = ['Hafalan Baru', 'Murojaah'];
 
 /** Nilai akhir = jumlah (skor aspek x bobot%). Dibulatkan 1 desimal. */

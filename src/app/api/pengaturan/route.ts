@@ -56,10 +56,16 @@ export const PUT = withErrorHandling(async (req: NextRequest) => {
     const { error } = await db.from('pengaturan').upsert({ kunci: 'syarat_ujian', nilai: sy, updated_at: new Date().toISOString() });
     if (error) throw new Error(error.message);
   }
+  if (p.kepala_sekolah !== undefined) {
+    const ks = String(p.kepala_sekolah ?? '').replace(/\s+/g, ' ').trim();
+    if (ks.length < 3 || ks.length > 120) throw new Error('Nama kepala sekolah harus 3-120 karakter');
+    const { error } = await db.from('pengaturan').upsert({ kunci: 'kepala_sekolah', nilai: ks, updated_at: new Date().toISOString() });
+    if (error) throw new Error(error.message);
+  }
   const baru = await getPengaturan();
-  const d = bedaField(lama as any, baru as any, ['bobot', 'poin_per_halaman', 'halaman_per_jilid', 'syarat_ujian']);
+  const d = bedaField(lama as any, baru as any, ['bobot', 'poin_per_halaman', 'halaman_per_jilid', 'syarat_ujian', 'kepala_sekolah']);
   if (d.berubah) {
-    const nama: Record<string, string> = { bobot: 'Bobot penilaian', poin_per_halaman: 'Poin per halaman', halaman_per_jilid: 'Halaman per jilid', syarat_ujian: 'Syarat ujian' };
+    const nama: Record<string, string> = { bobot: 'Bobot penilaian', poin_per_halaman: 'Poin per halaman', halaman_per_jilid: 'Halaman per jilid', syarat_ujian: 'Syarat ujian', kepala_sekolah: 'Nama kepala sekolah (rapor)' };
     await logAudit(session, { aksi: 'pengaturan.ubah', ringkasan: `Diubah: ${Object.keys(d.sebelum).map((k) => nama[k] || k).join(', ')}`, sebelum: d.sebelum, sesudah: d.sesudah });
   }
   return jsonOk();

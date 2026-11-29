@@ -35,6 +35,8 @@ export default function RekapView({ user }: { user: User }) {
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState<number | null>(null);
   const [pdfBusy, setPdfBusy] = useState<string | null>(null);
+  const [kepsek, setKepsek] = useState('');
+  useEffect(() => { api.get('/pengaturan').then((r) => setKepsek(r.kepala_sekolah || '')).catch(() => { /* pakai nilai bawaan */ }); }, []);
 
   // Query params efektif berdasarkan mode yang dipilih.
   function queryParams() {
@@ -79,7 +81,7 @@ export default function RekapView({ user }: { user: User }) {
 
   function periodeMeta() {
     const periodeLabel = periodeLabelDisplay();
-    return { periodeLabel, periodeRangLabel: periodeLabel, tahunAjaranLabel: `Tahun Ajaran ${data.tahun_ajaran} (Semester ${data.semester})` };
+    return { periodeLabel, periodeRangLabel: periodeLabel, tahunAjaranLabel: `Tahun Ajaran ${data.tahun_ajaran} (Semester ${data.semester})`, kepalaSekolah: kepsek };
   }
 
   function exportRekapExcel() {
@@ -111,13 +113,17 @@ export default function RekapView({ user }: { user: User }) {
   }
 
   function cetakRapor(d: any) {
+    // Rapor dipasang di luar aplikasi agar CSS cetak (@page margin 12/15/14mm) hanya mencetak rapor ini.
     const el = document.createElement('div');
-    el.className = 'tf-hide';
+    el.className = 'tf-rapor-print';
     el.innerHTML = buildRaporHtml(d, periodeMeta());
     document.body.appendChild(el);
-    el.classList.remove('tf-hide');
-    window.print();
-    document.body.removeChild(el);
+    const bersihkan = () => { if (el.parentNode) el.parentNode.removeChild(el); window.removeEventListener('afterprint', bersihkan); };
+    window.addEventListener('afterprint', bersihkan);
+    // beri waktu logo selesai dimuat sebelum dialog cetak dibuka
+    const imgs = Array.from(el.querySelectorAll('img'));
+    Promise.all(imgs.map((im) => (im.complete ? Promise.resolve() : new Promise<void>((r) => { im.onload = () => r(); im.onerror = () => r(); }))))
+      .then(() => window.print());
   }
 
   async function unduhPdfSatu(d: any) {

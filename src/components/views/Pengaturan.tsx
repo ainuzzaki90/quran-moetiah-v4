@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/api-client';
 import { showToast } from '@/lib/toast';
-import { ASPEK_LIST, SKOR_LEVELS, DEFAULT_BOBOT, DEFAULT_POIN_PER_HALAMAN, LEVEL_JILID_UMMI, DEFAULT_HALAMAN_JILID, DEFAULT_SYARAT_UJIAN } from '@/lib/helpers';
+import { ASPEK_LIST, SKOR_LEVELS, DEFAULT_BOBOT, DEFAULT_POIN_PER_HALAMAN, LEVEL_JILID_UMMI, DEFAULT_HALAMAN_JILID, DEFAULT_SYARAT_UJIAN, DEFAULT_KEPALA_SEKOLAH } from '@/lib/helpers';
 
 export default function PengaturanView() {
   const [bobot, setBobot] = useState<Record<string, string>>({});
   const [poin, setPoin] = useState('');
+  const [kepsek, setKepsek] = useState('');
   const [halJilid, setHalJilid] = useState<Record<string, string>>({});
   const [syarat, setSyarat] = useState<Record<string, string>>({});
   const [error, setError] = useState('');
@@ -20,6 +21,7 @@ export default function PengaturanView() {
         ASPEK_LIST.forEach((a) => { b[a.key] = String(r.bobot[a.key]); });
         setBobot(b);
         setPoin(String(r.poin_per_halaman));
+        setKepsek(r.kepala_sekolah || DEFAULT_KEPALA_SEKOLAH);
         const hj: Record<string, string> = {};
         LEVEL_JILID_UMMI.forEach((j) => { hj[j] = String(r.halaman_per_jilid?.[j] ?? DEFAULT_HALAMAN_JILID[j]); });
         setHalJilid(hj);
@@ -39,7 +41,7 @@ export default function PengaturanView() {
   async function simpan() {
     setError('');
     try {
-      await api.put('/pengaturan', { bobot, poin_per_halaman: Number(poin), halaman_per_jilid: halJilid, syarat_ujian: syarat });
+      await api.put('/pengaturan', { bobot, poin_per_halaman: Number(poin), halaman_per_jilid: halJilid, syarat_ujian: syarat, kepala_sekolah: kepsek });
       showToast('Pengaturan berhasil disimpan');
     } catch (e: any) { setError(e.message); }
   }
@@ -49,6 +51,7 @@ export default function PengaturanView() {
     ASPEK_LIST.forEach((a) => { b[a.key] = String(DEFAULT_BOBOT[a.key]); });
     setBobot(b);
     setPoin(String(DEFAULT_POIN_PER_HALAMAN));
+    setKepsek(DEFAULT_KEPALA_SEKOLAH);
     const hj: Record<string, string> = {};
     LEVEL_JILID_UMMI.forEach((j) => { hj[j] = String(DEFAULT_HALAMAN_JILID[j]); });
     setHalJilid(hj);
@@ -124,7 +127,20 @@ export default function PengaturanView() {
             </div>
           </div>
 
-          <button className="tf-btn" onClick={simpan} disabled={!totalOk}>Simpan Pengaturan</button>{' '}
+          <div className="tf-panel">
+            <div className="tf-panel-head">Rapor — Tanda Tangan</div>
+            <div className="tf-panel-body">
+              <div className="tf-field">
+                <label>Nama Kepala Sekolah (tercetak di rapor, lengkap dengan gelar)</label>
+                <input type="text" maxLength={120} value={kepsek} onChange={(e) => setKepsek(e.target.value)} />
+              </div>
+              <p className="tf-empty" style={{ textAlign: 'left' }}>
+                Nama guru pengampu di rapor diambil otomatis dari data Siswa Binaan tiap halaqah (Pagi dan Malam).
+              </p>
+            </div>
+          </div>
+
+          <button className="tf-btn" onClick={simpan} disabled={!totalOk || kepsek.trim().length < 3}>Simpan Pengaturan</button>{' '}
           <button className="tf-btn tf-btn-secondary" onClick={reset}>Kembalikan Default</button>
         </>
       )}
