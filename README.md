@@ -219,4 +219,4 @@ Kolom "Cari" di Mushaf Digital menerima: `2:255`, nama surah (`baqarah`, `kahfi`
 
 ## Rapor — judul, periode & tanda tangan (revisi)
 - Judul hanya "Tahun Ajaran XXXX/XXXX"; kolom identitas "Periode" hanya "Semester Ganjil/Genap" (dihitung dari bulan akhir periode, jadi rentang lintas semester ikut semester terakhir).
-- Tanggal "Blora, ..." kini rata tengah tepat di atas kolom tanda tangan guru (1 guru: di atas kolom itu; 2 guru: di tengah kedua kolom). Kalimat catatan guru tetap menyebut rentang bulan sebenarnya.
+- Tanggal "Blora, ..." rata tengah tepat di atas kolom tanda tangan paling kanan (1 guru maupun 2 guru). Kalimat catatan guru tetap menyebut rentang bulan sebenarnya.

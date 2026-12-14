@@ -238,7 +238,7 @@ export function buildRaporHtml(
 
         <div class="rp-ttd">
           <div class="rp-ttd-row" style="grid-template-columns:.9fr 1.5fr repeat(${guruTtd.length || 1},1.2fr);">
-            <div class="rp-ttd-date" style="grid-column:3 / span ${guruTtd.length || 1};">${tglCetak}</div>
+            <div class="rp-ttd-date" style="grid-column:${2 + (guruTtd.length || 1)};">${tglCetak}</div>
             <div class="rp-ttd-col rp-ttd-ortu">
               <span class="rp-ttd-l1">Orang Tua/Wali</span><span class="rp-ttd-l2">&nbsp;</span>
               <div class="rp-ttd-space"></div>
