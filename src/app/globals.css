@@ -351,11 +351,9 @@
 
   /* Tanda tangan: Orang Tua/Wali | Kepala Sekolah | Guru (satu kolom per guru, otomatis 1-2+ kolom) */
   .rp-ttd { margin-top:8px; font-size:11px; color:#111; }
-  .rp-ttd-date { text-align:right; margin-bottom:6px; }
-  .rp-ttd-row { display:flex; justify-content:space-between; align-items:stretch; gap:8px; }
-  .rp-ttd-col { flex:1.2; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; }
-  .rp-ttd-col.rp-ttd-ortu { flex:.9; }
-  .rp-ttd-col.rp-ttd-kepsek { flex:1.5; }
+  .rp-ttd-date { grid-row:1; text-align:center; margin-bottom:6px; white-space:nowrap; }
+  .rp-ttd-row { display:grid; column-gap:8px; align-items:stretch; }
+  .rp-ttd-col { grid-row:2; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; }
   .rp-ttd-l2 { font-weight:700; }
   .rp-ttd-space { flex:1 1 auto; min-height:56px; }
   .rp-ttd-name { font-weight:700; text-decoration:underline; line-height:1.3; overflow-wrap:anywhere; }

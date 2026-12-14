@@ -216,3 +216,7 @@ Kolom "Cari" di Mushaf Digital menerima: `2:255`, nama surah (`baqarah`, `kahfi`
 - Tanda tangan: Orang Tua/Wali | Kepala Sekolah | satu kolom per guru pengampu (dari Ringkasan per Halaqah; guru yang sama di 2 halaqah digabung jadi satu kolom).
 - Nama kepala sekolah disimpan di tabel `pengaturan` (kunci `kepala_sekolah`), diubah admin di menu Pengaturan Penilaian → "Rapor — Tanda Tangan". Tanpa SQL baru; bawaan: Farid Misbahul Fikri, S.Pd., M.Pd., Gr.
 - Tombol Print kini memasang rapor sebagai `.tf-rapor-print` (hanya itu yang dicetak) dan membersihkan setelah `afterprint`.
+
+## Rapor — judul, periode & tanda tangan (revisi)
+- Judul hanya "Tahun Ajaran XXXX/XXXX"; kolom identitas "Periode" hanya "Semester Ganjil/Genap" (dihitung dari bulan akhir periode, jadi rentang lintas semester ikut semester terakhir).
+- Tanggal "Blora, ..." kini rata tengah tepat di atas kolom tanda tangan guru (1 guru: di atas kolom itu; 2 guru: di tengah kedua kolom). Kalimat catatan guru tetap menyebut rentang bulan sebenarnya.

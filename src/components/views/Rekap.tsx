@@ -81,7 +81,13 @@ export default function RekapView({ user }: { user: User }) {
 
   function periodeMeta() {
     const periodeLabel = periodeLabelDisplay();
-    return { periodeLabel, periodeRangLabel: periodeLabel, tahunAjaranLabel: `Tahun Ajaran ${data.tahun_ajaran} (Semester ${data.semester})`, kepalaSekolah: kepsek };
+    // Semester & tahun ajaran dihitung dari bulan AKHIR periode (rentang lintas semester → ikut semester terakhir).
+    const qp: any = queryParams();
+    const bAkhir = qp.bulan_akhir || qp.bulan;
+    const thn = qp.tahun;
+    const ganjil = bAkhir >= 7;
+    const ta = ganjil ? `${thn}/${thn + 1}` : `${thn - 1}/${thn}`;
+    return { periodeLabel, periodeRangLabel: `Semester ${ganjil ? 'Ganjil' : 'Genap'}`, tahunAjaranLabel: `Tahun Ajaran ${ta}`, kepalaSekolah: kepsek };
   }
 
   function exportRekapExcel() {
@@ -236,7 +242,7 @@ export default function RekapView({ user }: { user: User }) {
       {loading ? <div className="tf-empty">Memuat...</div> : data && (
         <div className="tf-panel">
           <div className="tf-panel-head" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span>Rapor {periodeLabelDisplay()} — Tahun Ajaran {data.tahun_ajaran} (Semester {data.semester})</span>
+            <span>Rapor {periodeLabelDisplay()} — {periodeMeta().tahunAjaranLabel}</span>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <button className="tf-btn-sm" onClick={exportRekapExcel} disabled={!!pdfBusy}>⬇ Export Excel</button>
               <button className="tf-btn-sm" onClick={unduhPdfSekelas} disabled={!!pdfBusy || data.data.length === 0}>📄 Unduh PDF Sekelas (gabung)</button>
